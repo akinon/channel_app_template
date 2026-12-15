@@ -2,10 +2,18 @@
   "name": "Sales Channel",
   "description": "Sales Channel",
   "scripts": {
-    "release": "sleep 3",
+    "release": "sleep 3 && python -m channel_app.migrate",
     "build": "./build.sh"
   },
-  "env": {},
+  "env": {
+    "SESSION_SECRET": {
+      "type": "text",
+      "required": true,
+      "minlength": 32,
+      "maxlength": 128,
+      "description": "Random Secret"
+    }
+  },
   "formation": {
     "beat": {
       "min": 1,
@@ -32,6 +40,12 @@
     },
     {
       "plan": "sentry"
+    },
+    {
+      "plan": "postgresql"
+    },
+    {
+      "plan": "cdn"
     }
   ]
 }

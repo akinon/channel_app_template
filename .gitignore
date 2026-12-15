@@ -27,6 +27,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!frontend/src/lib/
 lib64/
 parts/
 sdist/
@@ -165,3 +166,4 @@ TEST*.xml
 Thumbs.db
 
 .vscode
+.cursor

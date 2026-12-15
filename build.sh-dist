@@ -1,1 +1,20 @@
-apk update && apk add python3-dev git && pip install -U --force-reinstall pip && pip install -r requirements.txt
+apk update
+apk add python3-dev git bash
+pip install -U --force-reinstall pip
+pip install -r requirements.txt
+
+# Build frontend assets
+cd frontend
+apk add nodejs npm
+corepack --version || npm install -g corepack
+corepack enable
+corepack prepare pnpm@latest --activate
+pnpm install
+pnpm build
+
+# Prune to reduce image size
+cd ..
+rm -rf frontend/node_modules
+pnpm store prune
+
+mkdir -p channel_app_template/api/exports
