@@ -1,9 +1,17 @@
 
-requests==2.32.4
+requests>=2.33.0
 celery==5.3.6
-sentry_sdk==1.14.0
+sentry_sdk>=2.8.0
 flower==2.0.0
-omnisdk==0.0.99
-channel_app==0.0.155
+omnisdk==0.0.104
+channel_app==0.0.163
 redis==5.0.1
+# kombu 5.7 requires redis>=6.1; keep it compatible with redis==5.0.1
+kombu>=5.3,<5.7
+python-dotenv==1.1.0
+psycopg2-binary==2.9.10
+sqlalchemy==2.0.40
+alembic==1.15.2
+boto3==1.38.5
+fastapi[all]==0.115.12
 urllib3>=2.2.2 # not directly required, pinned by Snyk to avoid a vulnerability

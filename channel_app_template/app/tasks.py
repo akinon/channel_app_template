@@ -1,3 +1,5 @@
+from typing import Any, Dict, List
+from celery import shared_task
 from channel_app.app.order.service import OrderService
 from channel_app.app.product.service import ProductService
 from channel_app.app.product_image.service import ImageService
@@ -5,7 +7,7 @@ from channel_app.app.product_price.service import PriceService
 from channel_app.app.product_stock.service import StockService
 from channel_app.app.setup.service import SetupService
 from channel_app.core.utilities import LockTask
-
+from channel_app.logs.services import LogService
 from channel_app_template.celery_app.celery import app
 
 
@@ -41,29 +43,35 @@ def create_or_update_attributes():
 @app.task
 def insert_and_update_products():
     service = ProductService()
-    service.insert_products(add_mapped=False,
-                            add_stock=False,
-                            add_price=False,
-                            add_categories=False,
-                            is_success_log=True,
-                            is_sync=True)
-    service.update_products(add_mapped=False,
-                            add_stock=False,
-                            add_price=False,
-                            add_categories=False,
-                            is_success_log=True,
-                            is_sync=True)
+    service.insert_products(
+        add_mapped=False,
+        add_stock=False,
+        add_price=False,
+        add_categories=False,
+        is_success_log=True,
+        is_sync=True,
+    )
+    service.update_products(
+        add_mapped=False,
+        add_stock=False,
+        add_price=False,
+        add_categories=False,
+        is_success_log=True,
+        is_sync=True,
+    )
 
 
 @app.task
 def update_products():
     service = ProductService()
-    service.update_products(add_mapped=False,
-                            add_stock=False,
-                            add_price=False,
-                            add_categories=False,
-                            is_success_log=True,
-                            is_sync=True)
+    service.update_products(
+        add_mapped=False,
+        add_stock=False,
+        add_price=False,
+        add_categories=False,
+        is_success_log=True,
+        is_sync=True,
+    )
 
 
 @app.task
@@ -90,17 +98,20 @@ def check_products():
 @app.task
 def insert_and_update_stocks():
     service = StockService()
-    service.insert_product_stocks(is_sync=True, is_success_log=True,
-                                  add_product_objects=False, add_price=False)
-    service.update_product_stocks(is_sync=True, is_success_log=True,
-                                  add_product_objects=False, add_price=False)
+    service.insert_product_stocks(
+        is_sync=True, is_success_log=True, add_product_objects=True, add_price=False
+    )
+    service.update_product_stocks(
+        is_sync=True, is_success_log=True, add_product_objects=True, add_price=False
+    )
 
 
 @app.task
 def update_stocks():
     service = StockService()
-    service.update_product_stocks(is_sync=True, is_success_log=True,
-                                  add_product_objects=False, add_price=False)
+    service.update_product_stocks(
+        is_sync=True, is_success_log=True, add_product_objects=True, add_price=False
+    )
 
 
 @app.task
@@ -115,17 +126,20 @@ def check_stocks():
 @app.task
 def insert_and_update_prices():
     service = PriceService()
-    service.insert_product_prices(is_sync=True, is_success_log=True,
-                                  add_product_objects=False, add_stock=False)
-    service.update_product_prices(is_sync=True, is_success_log=True,
-                                  add_product_objects=False, add_stock=False)
+    service.insert_product_prices(
+        is_sync=True, is_success_log=True, add_product_objects=True, add_stock=False
+    )
+    service.update_product_prices(
+        is_sync=True, is_success_log=True, add_product_objects=True, add_stock=False
+    )
 
 
 @app.task
 def update_prices():
     service = PriceService()
-    service.update_product_prices(is_sync=True, is_success_log=True,
-                                  add_product_objects=False, add_stock=False)
+    service.update_product_prices(
+        is_sync=True, is_success_log=True, add_product_objects=True, add_stock=False
+    )
 
 
 @app.task
@@ -135,6 +149,7 @@ def check_prices():
 
 
 # IMAGE TASKS
+
 
 @app.task
 def insert_and_update_images():
@@ -193,7 +208,39 @@ def fetch_and_create_cancellation_requests():
     service = OrderService()
     service.fetch_and_create_cancellation_requests(is_success_log=True)
 
+
 @app.task
 def update_cancellation_requests():
     service = OrderService()
     service.update_cancellation_requests(is_success_log=True)
+
+
+@shared_task(name="export_differences_to_csv")
+def export_differences_to_csv(
+    products: List[Dict[str, Any]], export_type: str
+) -> Dict[str, str]:
+    """
+    Writes price or stock differences to a CSV in shared storage.
+
+    Args:
+        products: Rows from ReportService price/stock difference reports
+        export_type: ``"PRICE"`` or ``"STOCK"`` (an int value is still accepted
+            for jobs queued by older versions)
+
+    Returns:
+        ``{"file_path": "/api/exports/<type>/<file>.csv"}``, the download path
+    """
+    from channel_app_template.api.exports import parse_export_type, save_export
+
+    log_service = LogService()
+    log_service.create_flow(name="Export Differences to CSV")
+
+    try:
+        with log_service.step("generate_csv"):
+            file_path = save_export(parse_export_type(export_type), products)
+        return {"file_path": file_path}
+    except Exception as fatal:
+        log_service.add_exception(fatal)
+        raise
+    finally:
+        log_service.save()

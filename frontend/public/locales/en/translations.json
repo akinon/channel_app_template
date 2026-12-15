@@ -1,0 +1,218 @@
+{
+  "common": {
+    "name": "Name",
+    "pk": "PK",
+    "sku": "SKU",
+    "stock": "Stock",
+    "price": "Price",
+    "export_type": "Export Type",
+    "is_required": "{{field}} is required",
+    "enter_positive_number": "Positive number required",
+    "created_date": "Created Date",
+    "modified_date": "Modified Date",
+    "export": "Export",
+    "updated_at": "Updated At",
+    "close": "Close",
+    "error": "Error"
+  },
+  "home": {
+    "title": "Integration Setup",
+    "description": "You can set up and customize marketplace integrations using this template."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "box_title": "Dashboard",
+    "description": "Get a quick overview of system performance, key KPIs, and recent activity all in one place.",
+    "request_time_prefix": "Request time",
+    "error_fetch": "Dashboard data could not be fetched.",
+    "error_title": "Error",
+    "no_data_yet": "There is no data yet",
+    "no_data_yet_description": "Data is not available yet. Please check back later.",
+    "stat": {
+      "total_sku": "Total SKU",
+      "total_sku_tooltip": "Number of simple products in the channel catalog.",
+      "total_sku_on_sale": "On Sale SKU",
+      "total_sku_on_sale_tooltip": "Number of products accepted by the marketplace (successfully integrated).",
+      "total_product_stocks": "Product Stock Records",
+      "total_product_stocks_tooltip": "Number of stock records in the channel's stock list."
+    },
+    "stat_info": "{{label}} info"
+  },
+  "log": {
+    "title": "Log",
+    "box_title": "Log",
+    "description": "Access detailed logs including events, errors, and user actions over time.",
+    "flow_detail": {
+      "detail_title": "Log Detail",
+      "process_status": "Process Based Status",
+      "loading": "Loading…",
+      "no_data": "No data",
+      "filter_title": "Filter",
+      "status_all_placeholder": "Status (All)",
+      "filter_all": "All",
+      "filter_success": "Success",
+      "filter_failure": "Failed",
+      "filter_in_progress": "In progress",
+      "log_id": "LOG ID",
+      "step": "STEP",
+      "status": "STATUS",
+      "request_time": "REQUEST TIME",
+      "response_time": "RESPONSE TIME",
+      "payload_file": "PAYLOAD FILE",
+      "flow_name": "Flow Name",
+      "flow_id": "Run Id",
+      "flow_start_time": "Flow Start Time",
+      "flow_end_time": "Flow End Time",
+      "total_steps": "Total Step Count",
+      "total_success": "Total Success Count",
+      "total_failure": "Total Failure Count",
+      "step_list_title": "Step List",
+      "detail_not_loaded": "Detail could not be loaded"
+    },
+    "transaction_modal": {
+      "refresh": "Refresh",
+      "copy": "Copy",
+      "download": "Download",
+      "copy_success": "Content copied to clipboard.",
+      "copy_fail": "Copy failed.",
+      "data_load_error": "Transaction data could not be loaded",
+      "step_not_found": "Step not found.",
+      "no_content": "No displayable content for this step.",
+      "no_content_note": "Note: It first checks the fields exceptions, error_message, step_metadata; if not found it tries metadata, payload, response, request, output, input, error, exception_details in that order.",
+      "select_step_placeholder": "Select step",
+      "step_label": "Step",
+      "status_label": "Status",
+      "start_label": "Start",
+      "end_label": "End",
+      "duration_label": "Duration"
+    },
+    "list": {
+      "title": "Channel App Logs",
+      "refresh": "REFRESH",
+      "id": "ID",
+      "flow_name": "Flow Name",
+      "log_type": "LOG TYPE",
+      "main_log": "Main Log",
+      "flow_author": "Flow Author",
+      "started_at": "Started At",
+      "ended_at": "Ended At",
+      "status": "Status",
+      "payload_file": "PAYLOAD FILE",
+      "transaction_id": "Transaction ID",
+      "select_status": "Select Status",
+      "status_all": "All",
+      "linked_transaction": "Transaction: {{id}}",
+      "show_all": "Show all logs",
+      "rejected_rows": "Rejected rows"
+    },
+    "main_flow": "Main flow",
+    "status": {
+      "success": "Success",
+      "failure": "Failure",
+      "in_progress": "In progress"
+    },
+    "author": {
+      "system": "System",
+      "user": "User"
+    },
+    "rejected_rows": {
+      "title_with_count": "Rejected rows: {{value}}",
+      "reasons": "Reasons:",
+      "entity": "Entity",
+      "step": "Step",
+      "reason": "Reason",
+      "no_reason": "No reason given",
+      "empty": "No rejected rows were found for this run.",
+      "entity_type": {
+        "sku": "SKU",
+        "product": "Product",
+        "order_number": "Order no.",
+        "remote_id": "Remote ID"
+      }
+    }
+  },
+  "report": {
+    "title": "Report",
+    "box_title": "Report",
+    "description": "Generate, download, and share customizable reports of system data and insights.",
+    "list_products_not_reflected_in_sales": "List of Products Not Reflected in Sales",
+    "list_products_with_price_difference": "List of Products with Price Difference",
+    "list_stock_difference": "List of Stock Difference",
+    "export_fail": "Export Failed",
+    "price_difference": "Price Difference",
+    "stock_difference": "Stock Difference",
+    "products_fetch_fail": "Failed to fetch products",
+    "export_timeout": "The export is taking longer than expected. Please try again later.",
+    "no_products_not_reflected_in_sales": "There are no products that are not reflected in sales.",
+    "no_differences": "No differences were found for the given products.",
+    "export_type": {
+      "export": "Export",
+      "async_export": "Async export"
+    }
+  },
+  "alarm": {
+    "title": "Alarm",
+    "box_title": "Alarm",
+    "description": "See flows that stopped running, failed, or had rows rejected by the marketplace.",
+    "list_title": "Active alarms",
+    "refresh": "Refresh",
+    "retry": "Try again",
+    "open_log": "Open log",
+    "never": "Never",
+    "last_evaluated": "Last evaluated: {{time}}",
+    "empty_title": "No active alarms",
+    "error_title": "Alarms could not be loaded",
+    "refresh_failed": "Refresh failed: {{message}}",
+    "top_reasons": "Top reasons:",
+    "column": {
+      "severity": "Severity",
+      "flow": "Flow",
+      "description": "Description",
+      "last_run": "Last run",
+      "log": "Log"
+    },
+    "summary": {
+      "critical": "Critical: {{value}}",
+      "warning": "Warning: {{value}}"
+    },
+    "severity": {
+      "critical": "Critical",
+      "warning": "Warning"
+    },
+    "type": {
+      "stale": "Not running",
+      "never_ran": "Never ran",
+      "failing": "Last run failed",
+      "rejected_rows": "Rejected rows"
+    },
+    "message": {
+      "stale": "No run for {{silent}}; expected at least every {{max}}.",
+      "never_ran": "No run recorded yet; expected at least every {{max}}.",
+      "failing": "The last run ended with an error.",
+      "rejected_rows": "Rejected rows in the last {{window}}: {{rejected}} (threshold: {{threshold}}).",
+      "unknown": "No description available."
+    },
+    "duration": {
+      "minutes": "{{value}} min",
+      "hours": "{{value}} h",
+      "days": "{{value}} d"
+    }
+  },
+  "trigger": {
+    "title": "Trigger",
+    "box_title": "Trigger",
+    "description": "Automate workflows by configuring triggers based on system events.",
+    "run": "RUN",
+    "trigger_modal_desc": "You can trigger with the following values.",
+    "trigger_success": "Successfully triggered",
+    "trigger_fail": "Failed to trigger"
+  },
+  "list_products_not_reflected_in_sales": {
+    "title": "List of Products Not Reflected in Sales",
+    "description": "You can see the list of products that are not reflected in sales."
+  },
+  "channel_app": {
+    "title": "Channel App",
+    "description": "Manage the marketplace integration of your sales channel."
+  }
+}
